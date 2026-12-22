@@ -17,7 +17,8 @@ concurrency:
 
 jobs:
   export:
-    runs-on: ubuntu-latest
+    # Playwright, which Kobweb uses to export pages, does not support Ubuntu 26.04 in this version.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         shell: bash
@@ -65,6 +66,10 @@ jobs:
         run: |
           cd site
           ../kobweb-${{ env.KOBWEB_CLI_VERSION }}/bin/kobweb export --notty --layout static
+
+      # kobweb export can exit with code 0 even when the export fails, which would deploy an empty site.
+      - name: Verify export output
+        run: test -f site/.kobweb/site/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

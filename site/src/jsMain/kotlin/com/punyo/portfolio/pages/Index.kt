@@ -6,6 +6,7 @@ import com.punyo.portfolio.components.sections.BioSection
 import com.punyo.portfolio.components.sections.CertificationSection
 import com.punyo.portfolio.components.sections.HomeCertification
 import com.punyo.portfolio.components.sections.HomeLanguageStatImage
+import com.punyo.portfolio.components.sections.HomeSkill
 import com.punyo.portfolio.components.sections.HomeSkillCategory
 import com.punyo.portfolio.components.sections.HomeSocialLink
 import com.punyo.portfolio.components.sections.LanguageStatsSection
@@ -34,7 +35,7 @@ fun HomePage() {
         BioSection(
             name = "Punyo",
             affiliation = "Department of Computer Science, Nagoya Institute of Technology",
-            message = "日々キーボードをしばいている名古屋の学生 機械いじりとおさんぽとずんだもんがすきです",
+            message = "日々キーボードをしばいている名古屋の学生 機械いじりとおさんぽとずんだもんがすきです\n最近は研究のためのローカルLLMもさわさわしています",
             avatarSrc = "/avatar.png",
             wakaTimeProfileUrl = "https://wakatime.com/@Punyo",
             wakaTimeBadgeSrc = "https://wakatime.com/badge/user/0bcd2543-94ea-40a0-a737-bb2f87523850.svg",
@@ -47,11 +48,38 @@ fun HomePage() {
             categories = listOf(
                 HomeSkillCategory(
                     title = "言語/フレームワーク/プラットフォーム",
-                    iconsSrc = "https://go-skill-icons.vercel.app/api/icons?i=android,c,cpp,cs,dotnet,unity,python,java,jetpackcompose,kotlin,ktor&titles=true",
+                    skills = listOf(
+                        HomeSkill("android", "Android"),
+                        HomeSkill("c", "C", isThemed = false),
+                        HomeSkill("cpp", "C++", isThemed = false),
+                        HomeSkill("cs", "C#", isThemed = false),
+                        HomeSkill("dotnet", ".NET", isThemed = false),
+                        HomeSkill("unity", "Unity"),
+                        HomeSkill("python", "Python"),
+                        HomeSkill("java", "Java"),
+                        HomeSkill("jetpackcompose", "Jetpack Compose"),
+                        HomeSkill("kotlin", "Kotlin"),
+                        HomeSkill("ktor", "Ktor"),
+                    ),
                 ),
                 HomeSkillCategory(
                     title = "ツール",
-                    iconsSrc = "https://go-skill-icons.vercel.app/api/icons?i=androidstudio,azure,docker,git,github,githubactions,githubpages,googleplayconsole,idea,visualstudio,vscode&titles=true",
+                    skills = listOf(
+                        HomeSkill("androidstudio", "Android Studio"),
+                        HomeSkill("azure", "Azure"),
+                        HomeSkill("caddy", "Caddy"),
+                        HomeSkill("docker", "Docker"),
+                        HomeSkill("git", "Git"),
+                        HomeSkill("github", "GitHub"),
+                        HomeSkill("githubactions", "GitHub Actions"),
+                        HomeSkill("githubpages", "GitHub Pages"),
+                        HomeSkill("googleplayconsole", "Google Play Console"),
+                        HomeSkill("idea", "IntelliJ IDEA"),
+                        HomeSkill("litellm", "LiteLLM"),
+                        HomeSkill("tailscale", "Tailscale"),
+                        HomeSkill("visualstudio", "Visual Studio"),
+                        HomeSkill("vscode", "VS Code"),
+                    ),
                 )
             )
         )

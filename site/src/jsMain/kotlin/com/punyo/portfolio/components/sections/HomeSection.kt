@@ -8,6 +8,7 @@ import com.punyo.portfolio.components.widgets.ExternalLink
 import com.punyo.portfolio.toSitePalette
 import com.varabyte.kobweb.compose.css.Overflow
 import com.varabyte.kobweb.compose.css.TextAlign
+import com.varabyte.kobweb.compose.css.WhiteSpace
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row
 import com.varabyte.kobweb.compose.ui.Alignment
@@ -31,9 +32,24 @@ data class HomeSocialLink(
     val href: String,
 )
 
+data class HomeSkill(
+    val id: String,
+    val label: String,
+    val isThemed: Boolean = true,
+) {
+    fun iconSrc(colorMode: ColorMode): String {
+        val variant = when {
+            !isThemed -> ""
+            colorMode == ColorMode.DARK -> "-dark"
+            else -> "-light"
+        }
+        return "/skills/$id$variant.svg"
+    }
+}
+
 data class HomeSkillCategory(
     val title: String,
-    val iconsSrc: String,
+    val skills: List<HomeSkill>,
 )
 
 data class HomeCertification(
@@ -110,6 +126,7 @@ fun BioSection(
                     .margin(0.px)
                     .fontSize(0.95.cssRem)
                     .color(colorMode.toPalette().color.toRgb().copyf(alpha = 0.75f))
+                    .whiteSpace(WhiteSpace.PreLine)
                     .toAttrs()
             ) {
                 Text(message)
@@ -141,10 +158,7 @@ fun SkillsSection(categories: List<HomeSkillCategory>) {
         categories.forEach { category ->
             SkillCategoryGrid {
                 SkillCategoryCard(title = category.title) {
-                    Image(
-                        src = category.iconsSrc,
-                        modifier = Modifier.fillMaxWidth().display(DisplayStyle.Block),
-                    )
+                    SkillIconList(category.skills)
                 }
             }
         }
@@ -218,6 +232,24 @@ private fun HomeSection(title: String, content: @Composable () -> Unit) {
             Text(title)
         }
         content()
+    }
+}
+
+@Composable
+private fun SkillIconList(skills: List<HomeSkill>) {
+    val colorMode = ColorMode.current
+    Div(
+        Modifier
+            .fillMaxWidth()
+            .display(DisplayStyle.Flex)
+            .flexWrap(FlexWrap.Wrap)
+            .justifyContent(JustifyContent.Center)
+            .gap(0.75.cssRem)
+            .toAttrs()
+    ) {
+        skills.forEach { skill ->
+            Image(src = skill.iconSrc(colorMode), alt = skill.label, modifier = Modifier.size(4.cssRem))
+        }
     }
 }
 
