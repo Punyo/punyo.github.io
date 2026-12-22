@@ -3,16 +3,16 @@ layout: .components.layouts.MarkdownLayout
 title: NITechSearch：名工大の講義室使用状況検索アプリ
 ---
 
-## NITechSearch：名工大の講義室使用状況検索アプリ
+# NITechSearch：名工大の講義室使用状況検索アプリ
 
-### はじめに
+## はじめに
 このページでは、2024年8月～9月に制作を行い、同年10月に学内向けに[Google Play](https://play.google.com/store/apps/details?id=com.punyo.nitechvacancyviewer)にてリリースした「NITechSearch：名工大の講義室使用状況検索アプリ」の紹介を行います。
 
-### 制作したアプリについて
-#### 内容
+## 制作したアプリについて
+### 内容
 <div style="display: flex; justify-content: space-between; align-items: center;">
-  <img src="/works/nitechvacancyviewer/featuregraphic1.png" width="49%" >
-  <img src="/works/nitechvacancyviewer/featuregraphic2.png" width="49%" >
+  <img src="/works/nitechvacancyviewer/featuregraphic1.png" width="49%" alt="今空いている講義室をすぐ確認できる" >
+  <img src="/works/nitechvacancyviewer/featuregraphic2.png" width="49%" alt="今日の講義室予約状況をリスト形式で見られる" >
 </div>
 <br>
 事前に数日分の講義室の予約状況を大学のサーバーから取得して端末内に保存し、現在空室になっている講義室と建物別の空室の数を（現在の予約状況が保存されている限り）ログインなどの追加操作を挟まずにリアルタイムで確認できるアプリを制作しました。
@@ -22,14 +22,14 @@ title: NITechSearch：名工大の講義室使用状況検索アプリ
 <video src="/works/nitechvacancyviewer/video.mp4" controls  width="180"></video>
 </div>
 
-#### 使用技術
+### 使用技術
 このアプリはKotlinを用いたAndroidアプリとして開発し、UIにはJetpack ComposeとMaterial Design 3を採用しました。取得した講義室予約情報はRoomで端末内に保存し、設定値はDataStore Preferencesで管理しています。また、学内システムへのログインに必要な認証情報は、Google Crypto Tinkを用いて保存時に暗号化しています。
 
 通信処理にはRetrofitを、学内システムから取得したHTMLの解析にはJsoupを利用しました。依存性注入にはDagger Hiltを採用し、画面・データ保存・通信処理の責務を分けながら実装しています。
 
 リリース後の品質改善ではFirebase CrashlyticsとAndroid Vitalsを活用し、ユーザー環境で発生したクラッシュを確認しながら安定性の改善を行いました。さらに、GitHub ActionsとGoogle Play Developer APIを用いてAABファイルのビルドからGoogle Playへのデプロイまでを自動化し、公開作業の効率化にも取り組みました。
 
-#### 動機
+### 動機
 筆者は以前から「学内システムの情報を使って何かできないかなあ...？」と考えていました. 
 ちょうどその時、SNSで弊学学生による以下のような投稿を見かけました. 
 なお、以下の文章は原文から一部改変したものとなります.

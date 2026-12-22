@@ -6,6 +6,7 @@ import com.varabyte.kobweb.compose.css.Overflow
 import com.varabyte.kobweb.compose.css.OverflowWrap
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.core.data.add
 import com.varabyte.kobweb.core.init.InitRoute
 import com.varabyte.kobweb.core.init.InitRouteContext
@@ -28,31 +29,31 @@ val MarkdownStyle = CssStyle {
 
     cssRule("h1") {
         Modifier
-            .fontSize(3.cssRem)
-            .fontWeight(400)
-            .margin(bottom = 2.5.cssRem)
-            .lineHeight(1.2) //1.5x doesn't look as good on very large text
+            // Scales down on phones so that a long Japanese title does not break inside a word.
+            .styleModifier { property("font-size", "min(2rem, 7vw)") }
+            .fontWeight(700)
+            .margin(top = 0.px, bottom = 1.5.cssRem)
     }
 
     cssRule("h2") {
         Modifier
-            .fontSize(3.cssRem)
-            .fontWeight(300)
-            .margin(topBottom = 2.cssRem)
+            .fontSize(1.6.cssRem)
+            .fontWeight(700)
+            .margin(top = 3.cssRem, bottom = 1.cssRem)
     }
 
     cssRule("h3") {
         Modifier
-            .fontSize(2.4.cssRem)
-            .fontWeight(300)
-            .margin(topBottom = 1.5.cssRem)
+            .fontSize(1.3.cssRem)
+            .fontWeight(700)
+            .margin(top = 2.cssRem, bottom = 0.75.cssRem)
     }
 
     cssRule("h4") {
         Modifier
-            .fontSize(1.2.cssRem)
-            .fontWeight(FontWeight.Bolder)
-            .margin(top = 1.cssRem, bottom = 0.5.cssRem)
+            .fontSize(1.1.cssRem)
+            .fontWeight(FontWeight.Bold)
+            .margin(top = 1.5.cssRem, bottom = 0.5.cssRem)
     }
 
     cssRule("img") {
@@ -83,7 +84,7 @@ val MarkdownStyle = CssStyle {
             .display(DisplayStyle.Block)
             .fillMaxWidth()
             .backgroundColor(colorMode.toSitePalette().nearBackground)
-            .border(1.px, LineStyle.Solid, colorMode.toPalette().color)
+            .border(1.px, LineStyle.Solid, colorMode.toSitePalette().rule)
             .borderRadius(0.25.cssRem)
             .padding(0.5.cssRem)
             .fontSize(1.cssRem)

@@ -1,42 +1,48 @@
 [
   {
-    "date": "2017",
-    "title": "プログラミングを始める",
-    "summary": "MinecraftのMod開発への興味をきっかけにJavaの学習を開始"
-  },
-  {
-    "date": "2017",
-    "title": "Androidアプリ開発を始める",
-    "summary": "1週間のAndroidアプリ開発イベントへの参加をきっかけに学習を開始"
-  },
-  {
-    "date": "2018",
-    "title": "C#を書き始める",
-    "summary": "Unityを用いた1週間のゲーム開発イベントへの参加をきっかけにC#の学習を開始",
-    "points": [
-      "Xamarin.AndroidやWinFormsを用いた開発についても学習"
-    ]
-  },
-  {
-    "date": "2019/03",
-    "title": "Google Playにて開発者アカウントを開設",
-    "points": [
-      "Unity製の時間割アプリを公開（現在は配信を停止しています）"
-    ]
-  },
-  {
-    "date": "2020",
-    "title": "C#を用いたMod/外部ツール開発を開始",
-    "summary": "Unity/WinFormsでの「From The Depths」用Mod/外部ツール開発",
-    "points": [
-      "開発元のガイドラインに従いながら，dnSpyを用いてゲームを解析",
-      "作成したModをSteam Workshopにて公開",
-      "日本語/英語を用いて作成したModのサポートを行う"
-    ],
-    "links": [
+    "date": "2017 ~ 2020",
+    "title": "大学入学前の学習と開発",
+    "items": [
       {
-        "label": "From The Depths ストアページ",
-        "url": "https://store.steampowered.com/app/268650/From_the_Depths/?l=japanese"
+        "date": "2017",
+        "title": "プログラミングを始める",
+        "summary": "MinecraftのMod開発への興味をきっかけにJavaの学習を開始"
+      },
+      {
+        "date": "2017",
+        "title": "Androidアプリ開発を始める",
+        "summary": "1週間のAndroidアプリ開発イベントへの参加をきっかけに学習を開始"
+      },
+      {
+        "date": "2018",
+        "title": "C#を書き始める",
+        "summary": "Unityを用いた1週間のゲーム開発イベントへの参加をきっかけにC#の学習を開始",
+        "points": [
+          "Xamarin.AndroidやWinFormsを用いた開発についても学習"
+        ]
+      },
+      {
+        "date": "2019/03",
+        "title": "Google Playにて開発者アカウントを開設",
+        "points": [
+          "Unity製の時間割アプリを公開（現在は配信を停止しています）"
+        ]
+      },
+      {
+        "date": "2020",
+        "title": "C#を用いたMod/外部ツール開発を開始",
+        "summary": "Unity/WinFormsでの「From The Depths」用Mod/外部ツール開発",
+        "points": [
+          "開発元のガイドラインに従いながら，dnSpyを用いてゲームを解析",
+          "作成したModをSteam Workshopにて公開",
+          "日本語/英語を用いて作成したModのサポートを行う"
+        ],
+        "links": [
+          {
+            "label": "From The Depths ストアページ",
+            "url": "https://store.steampowered.com/app/268650/From_the_Depths/?l=japanese"
+          }
+        ]
       }
     ]
   },
@@ -94,7 +100,8 @@
         "label": "詳細",
         "url": "https://talent.supporterz.jp/events/cbb0a02c-5f7f-4869-b20e-09fbe63f46a8/"
       }
-    ]
+    ],
+    "work": true
   },
   {
     "date": "2025/09/01 ~ 2025/09/09",
@@ -110,7 +117,8 @@
         "label": "詳細",
         "url": "https://www.slideshare.net/slideshow/2025-android/277713672#10"
       }
-    ]
+    ],
+    "work": true
   },
   {
     "date": "2025/09/16 ~ ",
@@ -127,11 +135,13 @@
         "label": "詳細",
         "url": "https://web.archive.org/web/20250603081717/https://files.speakerdeck.com/presentations/e0592a519703475a8c1fbeaff511bf5b/dwango_engineer_internship.pdf"
       }
-    ]
+    ],
+    "work": true
   },
   {
     "date": "2026/09 ~ 2026/11",
     "title": "技術補佐員（国立大学法人名古屋工業大学 情報基盤センター）",
-    "summary": "打刻用アプリ「NITechピロリン」の機能拡充"
+    "summary": "打刻用アプリ「NITechピロリン」の機能拡充",
+    "work": true
   }
 ]

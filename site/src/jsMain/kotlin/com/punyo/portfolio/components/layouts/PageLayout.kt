@@ -17,11 +17,11 @@ import com.varabyte.kobweb.silk.style.toAttrs
 import kotlinx.browser.document
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.vh
-import org.jetbrains.compose.web.dom.Div
+import org.jetbrains.compose.web.dom.Main
 
 val PageContentStyle = CssStyle {
-    base { Modifier.fillMaxSize().padding(leftRight = 2.cssRem, top = 4.cssRem, bottom = 2.cssRem) }
-    Breakpoint.MD { Modifier.maxWidth(60.cssRem) }
+    base { Modifier.fillMaxSize().padding(leftRight = 1.25.cssRem, top = 1.75.cssRem, bottom = 3.cssRem) }
+    Breakpoint.MD { Modifier.maxWidth(52.cssRem).padding(leftRight = 2.cssRem, top = 1.75.cssRem, bottom = 3.cssRem) }
 }
 
 class PageLayoutData(val title: String)
@@ -39,7 +39,7 @@ fun PageLayout(ctx: PageContext, content: @Composable ColumnScope.() -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         NavHeader()
-        Div(PageContentStyle.toAttrs()) {
+        Main(PageContentStyle.toAttrs()) {
             content()
         }
     }

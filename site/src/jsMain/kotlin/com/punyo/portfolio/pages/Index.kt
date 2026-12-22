@@ -2,14 +2,16 @@ package com.punyo.portfolio.pages
 
 import androidx.compose.runtime.Composable
 import com.punyo.portfolio.components.layouts.PageLayoutData
-import com.punyo.portfolio.components.sections.BioSection
 import com.punyo.portfolio.components.sections.CertificationSection
+import com.punyo.portfolio.components.sections.ExperienceSection
+import com.punyo.portfolio.components.sections.FeaturedWorksSection
+import com.punyo.portfolio.components.sections.HobbyNote
 import com.punyo.portfolio.components.sections.HomeCertification
-import com.punyo.portfolio.components.sections.HomeLanguageStatImage
 import com.punyo.portfolio.components.sections.HomeSkillCategory
 import com.punyo.portfolio.components.sections.HomeSocialLink
-import com.punyo.portfolio.components.sections.LanguageStatsSection
+import com.punyo.portfolio.components.sections.ProfileSection
 import com.punyo.portfolio.components.sections.SkillsSection
+import com.punyo.portfolio.components.sections.rememberTimeline
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.fillMaxWidth
@@ -30,30 +32,40 @@ fun initHomePage(ctx: InitRouteContext) {
 @Layout(".components.layouts.PageLayout")
 @Composable
 fun HomePage() {
-    Column(Modifier.fillMaxWidth().gap(3.cssRem)) {
-        BioSection(
+    val timeline = rememberTimeline()
+
+    Column(Modifier.fillMaxWidth().gap(2.5.cssRem)) {
+        ProfileSection(
             name = "Punyo",
-            affiliation = "Department of Computer Science, Nagoya Institute of Technology",
-            message = "日々キーボードをしばいている名古屋の学生 機械いじりとおさんぽとずんだもんがすきです",
+            specialty = "Androidアプリ開発",
+            affiliation = "名古屋工業大学 工学部 情報工学科",
+            message = "日々キーボードをしばいている名古屋の学生",
             avatarSrc = "/avatar.png",
-            wakaTimeProfileUrl = "https://wakatime.com/@Punyo",
-            wakaTimeBadgeSrc = "https://wakatime.com/badge/user/0bcd2543-94ea-40a0-a737-bb2f87523850.svg",
             socialLinks = listOf(
                 HomeSocialLink(label = "GitHub", href = "https://github.com/Punyo"),
                 HomeSocialLink(label = "Qiita", href = "https://qiita.com/Punyo"),
             ),
         )
+        FeaturedWorksSection(featuredProjects)
+        ExperienceSection(timeline)
         SkillsSection(
             categories = listOf(
                 HomeSkillCategory(
                     title = "言語/フレームワーク/プラットフォーム",
-                    iconsSrc = "https://go-skill-icons.vercel.app/api/icons?i=android,c,cpp,cs,dotnet,unity,python,java,jetpackcompose,kotlin,ktor&titles=true",
+                    items = listOf(
+                        "Android", "C", "C++", "C#", ".NET", "Unity", "Python", "Java", "Jetpack Compose", "Kotlin",
+                        "Ktor",
+                    ),
                 ),
                 HomeSkillCategory(
                     title = "ツール",
-                    iconsSrc = "https://go-skill-icons.vercel.app/api/icons?i=androidstudio,azure,docker,git,github,githubactions,githubpages,googleplayconsole,idea,visualstudio,vscode&titles=true",
-                )
-            )
+                    items = listOf(
+                        "Android Studio", "Azure", "Docker", "Git", "GitHub", "GitHub Actions", "GitHub Pages",
+                        "Google Play Console", "IntelliJ IDEA", "Visual Studio", "Visual Studio Code",
+                    ),
+                ),
+            ),
+            note = "インターンでは、Azure Functions/Cosmos DBを用いたバックエンドの実装や、Claude Codeの実戦での運用も経験しました。",
         )
         CertificationSection(
             certifications = listOf(
@@ -62,15 +74,6 @@ fun HomePage() {
                 HomeCertification(name = "実用英語技能検定 準1級", date = "2022/03"),
             )
         )
-        LanguageStatsSection(
-            statImages = listOf(
-                HomeLanguageStatImage(
-                    srcTemplate = "https://github-readme-stats-owokza06v-punyos-projects.vercel.app/api/top-langs?username=Punyo&hide_title=false&hide_border=true&bg_color=00000000&text_color={textColor}&locale=ja&langs_count=10&exclude_repo=patched_pyrroline",
-                ),
-                HomeLanguageStatImage(
-                    srcTemplate = "https://github-readme-stats-owokza06v-punyos-projects.vercel.app/api/wakatime?username=Punyo&layout=compact&hide_title=false&hide_border=true&bg_color=00000000&text_color={textColor}&locale=ja",
-                ),
-            )
-        )
+        HobbyNote("機械いじりとおさんぽとずんだもんがすきです")
     }
 }

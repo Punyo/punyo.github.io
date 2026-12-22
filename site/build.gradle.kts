@@ -1,4 +1,6 @@
 import com.varabyte.kobweb.gradle.application.util.configAsKobwebApplication
+import kotlinx.html.style
+import kotlinx.html.unsafe
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -13,7 +15,20 @@ version = "1.0-SNAPSHOT"
 kobweb {
     app {
         index {
-            description.set("Powered by Kobweb")
+            lang.set("ja")
+            description.set("Punyoのポートフォリオサイト")
+            // Needs !important to override component transitions and animations.
+            head.add {
+                style {
+                    unsafe {
+                        raw(
+                            "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { " +
+                                "animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; " +
+                                "scroll-behavior: auto !important; } }"
+                        )
+                    }
+                }
+            }
         }
     }
 }

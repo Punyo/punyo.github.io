@@ -1,28 +1,27 @@
 package com.punyo.portfolio.components.sections
 
 import androidx.compose.runtime.Composable
-import com.punyo.portfolio.components.ui.cardModifier
-import com.punyo.portfolio.components.ui.cardTitleModifier
+import com.punyo.portfolio.components.ui.itemHeadingModifier
 import com.punyo.portfolio.components.ui.linkTextModifier
+import com.punyo.portfolio.components.ui.metaTextModifier
 import com.punyo.portfolio.components.widgets.ExternalLink
-import com.varabyte.kobweb.compose.css.FontWeight
+import com.punyo.portfolio.toSitePalette
 import com.varabyte.kobweb.compose.css.TextDecorationLine
-import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.navigation.Link
-import com.varabyte.kobweb.silk.components.text.SpanText
+import com.varabyte.kobweb.silk.style.CssStyle
+import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
-import com.varabyte.kobweb.silk.theme.colors.palette.color
-import com.varabyte.kobweb.silk.theme.colors.palette.toPalette
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
 
 sealed class WorkMedia {
-    data class Image(val src: String, val alt: String = "") : WorkMedia()
-    data class Video(val src: String) : WorkMedia()
+    data class Image(val src: String, val alt: String) : WorkMedia()
+    data class Video(val src: String, val label: String) : WorkMedia()
 }
 
 data class WorkLink(
@@ -31,12 +30,20 @@ data class WorkLink(
     val isExternal: Boolean = true,
 )
 
+/**
+ * @property id Anchor on the works page, so other pages can link to this entry.
+ * @property summary Excerpt of the description shown on the home page for featured works.
+ */
 class WorkProject(
+    val id: String,
     val name: String,
-    val media: List<WorkMedia>,
+    val period: String? = null,
+    val role: String? = null,
+    val summary: String? = null,
+    val media: List<WorkMedia> = emptyList(),
     val description: @Composable () -> Unit,
-    val techStack: List<String>,
-    val links: List<WorkLink>,
+    val techStack: List<String> = emptyList(),
+    val links: List<WorkLink> = emptyList(),
 )
 
 data class WorkYearSection(
@@ -44,57 +51,95 @@ data class WorkYearSection(
     val projects: List<WorkProject>,
 )
 
-private fun worksSectionHeadingModifier(): Modifier {
-    return Modifier
-        .margin(top = 1.cssRem, bottom = 0.25.cssRem)
-        .fontSize(1.cssRem)
-        .fontWeight(FontWeight.Bolder)
+val WorkEntryStyle = CssStyle {
+    base {
+        Modifier.fillMaxWidth().styleModifier { property("overflow-wrap", "break-word") }
+    }
+    cssRule(" p") {
+        Modifier.margin(topBottom = 0.6.cssRem, leftRight = 0.px)
+    }
 }
 
 @Composable
-fun WorkProjectCard(project: WorkProject) {
-    Column(cardModifier(ColorMode.current).fillMaxWidth().margin(bottom = 1.2.cssRem)) {
-        H3(cardTitleModifier().margin(top = 0.px, bottom = 0.5.cssRem).toAttrs()) {
+fun WorkProjectEntry(project: WorkProject) {
+    val colorMode = ColorMode.current
+    Article(WorkEntryStyle.toModifier().id(project.id).toAttrs()) {
+        H3(itemHeadingModifier().toAttrs()) {
             Text(project.name)
         }
 
+        WorkMeta(project.period, project.role)
+
         if (project.media.isNotEmpty()) {
-            WorkMediaRow(project.media)
+            WorkMediaGrid(project.media)
         }
 
-        H4(worksSectionHeadingModifier().toAttrs()) { Text("概要") }
         project.description()
 
-        H4(worksSectionHeadingModifier().toAttrs()) { Text("使用技術") }
-        Ul(Modifier.margin(top = 0.px, bottom = 0.px).toAttrs()) {
-            project.techStack.forEach { tech ->
-                Li { Text(tech) }
+        if (project.techStack.isNotEmpty()) {
+            P(metaTextModifier(colorMode).toAttrs()) {
+                Text("使用技術：${project.techStack.joinToString("、")}")
             }
         }
 
-        H4(worksSectionHeadingModifier().toAttrs()) { Text("リンク") }
-        Ul(Modifier.margin(top = 0.px, bottom = 0.px).toAttrs()) {
-            project.links.forEach { link ->
-                Li {
-                    when {
-                        link.isExternal -> {
-                            ExternalLink(href = link.url, modifier = linkTextModifier(ColorMode.current)) {
-                                Text(link.label)
-                            }
-                        }
+        if (project.links.isNotEmpty()) {
+            WorkLinks(project.links)
+        }
+    }
+}
 
-                        link.url.isNotEmpty() -> {
-                            Link(link.url, link.label, linkTextModifier(ColorMode.current))
-                        }
+/** Period and role on one line, separated by space rather than punctuation. */
+@Composable
+fun WorkMeta(period: String?, role: String?) {
+    if (period == null && role == null) return
 
-                        else -> {
-                            SpanText(
-                                link.label,
-                                Modifier
-                                    .color(ColorMode.current.toPalette().color.toRgb().copyf(alpha = 0.5f))
-                                    .textDecorationLine(TextDecorationLine.LineThrough)
-                            )
-                        }
+    P(
+        metaTextModifier(ColorMode.current)
+            .display(DisplayStyle.Flex)
+            .flexWrap(FlexWrap.Wrap)
+            .styleModifier {
+                property("column-gap", "1.2em")
+                property("margin", "0.15rem 0 0")
+            }
+            .toAttrs()
+    ) {
+        period?.let { Span { Text(it) } }
+        role?.let { Span { Text(it) } }
+    }
+}
+
+@Composable
+private fun WorkLinks(links: List<WorkLink>) {
+    val colorMode = ColorMode.current
+    Div(
+        Modifier
+            .display(DisplayStyle.Flex)
+            .flexWrap(FlexWrap.Wrap)
+            .gap(1.25.cssRem)
+            .margin(top = 0.5.cssRem)
+            .toAttrs()
+    ) {
+        links.forEach { link ->
+            when {
+                link.isExternal -> {
+                    ExternalLink(href = link.url, modifier = linkTextModifier(colorMode)) {
+                        Text(link.label)
+                    }
+                }
+
+                link.url.isNotEmpty() -> {
+                    Link(link.url, link.label, linkTextModifier(colorMode))
+                }
+
+                // A link that no longer leads anywhere, such as a delisted store page.
+                else -> {
+                    Span(
+                        Modifier
+                            .color(colorMode.toSitePalette().muted)
+                            .textDecorationLine(TextDecorationLine.LineThrough)
+                            .toAttrs()
+                    ) {
+                        Text(link.label)
                     }
                 }
             }
@@ -103,25 +148,37 @@ fun WorkProjectCard(project: WorkProject) {
 }
 
 @Composable
-private fun WorkMediaRow(media: List<WorkMedia>) {
+private fun WorkMediaGrid(media: List<WorkMedia>) {
+    val itemModifier = Modifier
+        .fillMaxWidth()
+        .maxWidth(180.px)
+        .styleModifier { property("height", "auto") }
+        .display(DisplayStyle.Block)
+
     Div(
         Modifier
-            .display(DisplayStyle.Flex)
-            .flexWrap(FlexWrap.Wrap)
-            .gap(0.5.cssRem)
-            .alignItems(AlignItems.Center)
-            .margin(bottom = 0.5.cssRem)
+            .display(DisplayStyle.Grid)
+            .styleModifier {
+                property("grid-template-columns", "repeat(auto-fill, minmax(140px, 1fr))")
+                property("align-items", "start")
+            }
+            .gap(0.75.cssRem)
+            .margin(top = 0.9.cssRem, bottom = 0.3.cssRem)
             .toAttrs()
     ) {
         media.forEach { item ->
             when (item) {
                 is WorkMedia.Video -> {
                     Video(
-                        attrs = {
-                            attr("src", item.src)
-                            attr("controls", "")
-                            style { property("width", "180px") }
-                        }
+                        itemModifier
+                            .styleModifier { property("aspect-ratio", "320 / 694") }
+                            .toAttrs {
+                                attr("src", item.src)
+                                attr("controls", "")
+                                attr("playsinline", "")
+                                attr("preload", "auto")
+                                attr("aria-label", item.label)
+                            }
                     )
                 }
 
@@ -129,7 +186,7 @@ private fun WorkMediaRow(media: List<WorkMedia>) {
                     Image(
                         src = item.src,
                         alt = item.alt,
-                        modifier = Modifier.maxWidth(180.px),
+                        modifier = itemModifier,
                     )
                 }
             }

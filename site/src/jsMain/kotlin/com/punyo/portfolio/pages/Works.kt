@@ -5,10 +5,11 @@ import com.punyo.portfolio.components.layouts.PageLayoutData
 import com.punyo.portfolio.components.sections.WorkLink
 import com.punyo.portfolio.components.sections.WorkMedia
 import com.punyo.portfolio.components.sections.WorkProject
-import com.punyo.portfolio.components.sections.WorkProjectCard
+import com.punyo.portfolio.components.sections.WorkProjectEntry
 import com.punyo.portfolio.components.sections.WorkYearSection
 import com.punyo.portfolio.components.ui.pageTitleModifier
-import com.punyo.portfolio.toSitePalette
+import com.punyo.portfolio.components.ui.ruleAboveModifier
+import com.punyo.portfolio.components.ui.sectionHeadingModifier
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
@@ -23,18 +24,88 @@ import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.H2
 import org.jetbrains.compose.web.dom.P
+import org.jetbrains.compose.web.dom.Section
 import org.jetbrains.compose.web.dom.TagElement
 import org.jetbrains.compose.web.dom.Text
 import org.w3c.dom.HTMLElement
 
+private const val WIDGET_BACKGROUND = "打刻アプリ「NITechピロリン」の打刻ウィジェットは、iOS版にはあるのにAndroid版にはありませんでした。"
+private const val WIDGET_PROPOSAL = "周りの友人やSNSで実装を望む声があったため、動くデモを作って大学に提案しました。"
+private const val WIDGET_RESULT = "提案が採用されて技術補佐員となり、打刻の開始や時間割の確認ができる複数のウィジェットを実装しました。"
+
+private val attendanceWidget = WorkProject(
+    id = "attendance-widget",
+    name = "打刻アプリのウィジェット",
+    period = "2026年9月から11月",
+    role = "技術補佐員（名古屋工業大学 情報基盤センター）",
+    summary = WIDGET_BACKGROUND + WIDGET_PROPOSAL + WIDGET_RESULT,
+    description = {
+        P { Text(WIDGET_BACKGROUND) }
+        P { Text(WIDGET_PROPOSAL + WIDGET_RESULT) }
+    },
+)
+
+private const val SEARCH_OVERVIEW = "事前に数日分の講義室の予約状況をスクレイピングにより大学のサーバーから取得して端末内に保存し、現在空室になっている講義室と建物別の空室の数をすぐに確認できるAndroidアプリです。"
+private const val SEARCH_RELEASE = "2024年10月から学内向けにGoogle Playにて配信を開始しました。"
+
+private val nitechSearch = WorkProject(
+    id = "nitech-search",
+    name = "NITechSearch：名工大の講義室使用状況検索アプリ",
+    period = "2024年8月～9月に制作",
+    summary = SEARCH_OVERVIEW + SEARCH_RELEASE,
+    media = listOf(
+        WorkMedia.Video("/works/nitechvacancyviewer/video.mp4", "NITechSearchの操作を録画した動画"),
+    ),
+    description = {
+        P {
+            Text(SEARCH_OVERVIEW + "また、今日の講義室の予約状況と使用時間を部屋別に確認することもできます。")
+        }
+        P {
+            Text(SEARCH_RELEASE)
+        }
+    },
+    techStack = listOf("Jetpack Compose", "Retrofit", "Jsoup", "Tink"),
+    links = listOf(
+        WorkLink("詳細ページ", "/works/nitechvacancyviewer", isExternal = false),
+        WorkLink("GitHub", "https://github.com/Punyo/NITechVacancyViewer"),
+        WorkLink(
+            "Google Play",
+            "https://play.google.com/store/apps/details?id=com.punyo.nitechvacancyviewer"
+        ),
+    ),
+)
+
+private const val REGISTER_USAGE = "友人からの依頼で開発し、実際に使われました。"
+private const val REGISTER_PLATFORM = "ネットワークが不安定になりやすい環境で使うため、Webではなくデスクトップアプリにしました。"
+
+private val registerApp = WorkProject(
+    id = "register-app",
+    name = "レジ用アプリ",
+    period = "2025年8月から10月",
+    role = "Windows向け",
+    summary = REGISTER_USAGE + REGISTER_PLATFORM,
+    description = {
+        P { Text(REGISTER_USAGE + REGISTER_PLATFORM) }
+        P { Text("最初の要件は、会計中の品数と合計の表示、売上の集計、バーコードと二次元コードでの商品登録、数量変更、割引などでした。") }
+        P { Text("その後の改善要求を受けて、商品の並び替え、取引の削除、マウスホイールでのスクロールを追加しました。") }
+    },
+    techStack = listOf("Compose Multiplatform"),
+)
+
+/** Works listed on the home page, in display order. */
+val featuredProjects: List<WorkProject> = listOf(attendanceWidget, nitechSearch, registerApp)
+
 val worksData: List<WorkYearSection> = listOf(
+    WorkYearSection("2026", listOf(attendanceWidget)),
+    WorkYearSection("2025", listOf(registerApp)),
     WorkYearSection(
         "2024", listOf(
             WorkProject(
+                id = "taskmate",
                 name = "TaskMate（第2回 C0deハッカソン with pixiv にて制作）",
                 media = listOf(
-                    WorkMedia.Video("/works/taskmate/assignmentscreen.mp4"),
-                    WorkMedia.Image("/works/taskmate/settings.png"),
+                    WorkMedia.Video("/works/taskmate/assignmentscreen.mp4", "TaskMateの課題一覧画面を録画した動画"),
+                    WorkMedia.Image("/works/taskmate/settings.png", "TaskMateの設定画面"),
                 ),
                 description = {
                     P {
@@ -49,40 +120,19 @@ val worksData: List<WorkYearSection> = listOf(
                     WorkLink("Qiitaでの紹介記事", "https://qiita.com/Punyo/items/15a8d9fb42ec37f57280"),
                 ),
             ),
-            WorkProject(
-                name = "NITechSearch：名工大の講義室使用状況検索アプリ",
-                media = listOf(
-                    WorkMedia.Video("/works/nitechvacancyviewer/video.mp4"),
-                ),
-                description = {
-                    P {
-                        Text("事前に数日分の講義室の予約状況をスクレイピングにより大学のサーバーから取得して端末内に保存し、現在空室になっている講義室と建物別の空室の数をすぐに確認できるAndroidアプリです。また、今日の講義室の予約状況と使用時間を部屋別に確認することもできます。")
-                    }
-                    P {
-                        Text("2024年10月から学内向けにGoogle Playにて配信を開始しました。")
-                    }
-                },
-                techStack = listOf("Jetpack Compose", "Retrofit", "Jsoup", "Tink"),
-                links = listOf(
-                    WorkLink("詳細ページ", "/works/nitechvacancyviewer", isExternal = false),
-                    WorkLink("GitHub", "https://github.com/Punyo/NITechVacancyViewer"),
-                    WorkLink(
-                        "Google Play",
-                        "https://play.google.com/store/apps/details?id=com.punyo.nitechvacancyviewer"
-                    ),
-                ),
-            ),
+            nitechSearch,
         )
     ),
     WorkYearSection(
         "2021", listOf(
             WorkProject(
+                id = "wordlist",
                 name = "単語帳アプリ",
                 media = listOf(
-                    WorkMedia.Image("/works/wordlist/genrelist.png"),
-                    WorkMedia.Image("/works/wordlist/test.png"),
-                    WorkMedia.Image("/works/wordlist/quiz.png"),
-                    WorkMedia.Image("/works/wordlist/stat.png"),
+                    WorkMedia.Image("/works/wordlist/genrelist.png", "単語帳アプリの項目一覧画面"),
+                    WorkMedia.Image("/works/wordlist/test.png", "単語帳アプリのテスト開始画面"),
+                    WorkMedia.Image("/works/wordlist/quiz.png", "単語帳アプリの解答結果の画面"),
+                    WorkMedia.Image("/works/wordlist/stat.png", "単語帳アプリの正解率の画面"),
                 ),
                 description = {
                     P {
@@ -102,12 +152,13 @@ val worksData: List<WorkYearSection> = listOf(
     WorkYearSection(
         "2019", listOf(
             WorkProject(
+                id = "timetable-todo",
                 name = "時間割＆ToDo - 時間割、ToDoリスト",
                 media = listOf(
-                    WorkMedia.Image("/works/jikanwariandtodo/screenshot1.png"),
-                    WorkMedia.Image("/works/jikanwariandtodo/screenshot2.png"),
-                    WorkMedia.Image("/works/jikanwariandtodo/screenshot3.png"),
-                    WorkMedia.Image("/works/jikanwariandtodo/screenshot4.png"),
+                    WorkMedia.Image("/works/jikanwariandtodo/screenshot1.png", "時間割の設定画面"),
+                    WorkMedia.Image("/works/jikanwariandtodo/screenshot2.png", "時間割の共有と読み取りの画面"),
+                    WorkMedia.Image("/works/jikanwariandtodo/screenshot3.png", "ToDoの入力画面"),
+                    WorkMedia.Image("/works/jikanwariandtodo/screenshot4.png", "ToDoの統計画面"),
                 ),
                 description = {
                     P {
@@ -142,32 +193,32 @@ fun initWorksPage(ctx: InitRouteContext) {
 @Layout(".components.layouts.PageLayout")
 @Composable
 fun WorksPage() {
+    val colorMode = ColorMode.current
     Column(
         Modifier
             .fillMaxWidth()
+            .gap(2.5.cssRem)
             .attr("id", "works")
-            .attr("aria-label", "Works")
     ) {
         H1(pageTitleModifier().toAttrs()) {
             Text("Works")
         }
-        Column(Modifier.fillMaxWidth().gap(0.cssRem)) {
-            worksData.forEach { section ->
-                H2(
-                    Modifier
-                        .margin(top = 1.5.cssRem, bottom = 0.25.cssRem)
-                        .fontSize(1.8.cssRem)
-                        .fontWeight(600)
-                        .color(ColorMode.current.toSitePalette().brand.primary)
-                        .toAttrs()
-                ) {
+        worksData.forEach { section ->
+            Section(
+                ruleAboveModifier(colorMode)
+                    .fillMaxWidth()
+                    .padding(top = 1.5.cssRem)
+                    .toAttrs()
+            ) {
+                H2(sectionHeadingModifier().margin(bottom = 1.25.cssRem).toAttrs()) {
                     Text(section.year)
                 }
-                section.projects.forEach { project ->
-                    WorkProjectCard(project)
+                Column(Modifier.fillMaxWidth().gap(3.cssRem)) {
+                    section.projects.forEach { project ->
+                        WorkProjectEntry(project)
+                    }
                 }
             }
         }
-
     }
 }

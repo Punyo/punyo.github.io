@@ -5,6 +5,7 @@ import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Colors
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.silk.components.forms.ButtonStyle
 import com.varabyte.kobweb.silk.components.forms.ButtonVars
 import com.varabyte.kobweb.silk.components.layout.HorizontalDividerStyle
@@ -34,10 +35,32 @@ fun initSiteStyles(ctx: InitSilkContext) {
         Modifier
             .fontFamily(
                 "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-                "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "sans-serif"
+                "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+                "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", "sans-serif"
             )
             .fontSize(18.px)
-            .lineHeight(1.5)
+            .lineHeight(1.7)
+    }
+
+    // Japanese headings: break between phrases where the browser supports it.
+    ctx.stylesheet.registerStyleBase("h1, h2, h3") {
+        Modifier
+            .lineHeight(1.35)
+            .styleModifier {
+                property("text-wrap", "balance")
+                property("word-break", "auto-phrase")
+                property("font-feature-settings", "\"palt\"")
+            }
+    }
+
+    // Raw elements (external links, videos) get a focus ring in their own color; Silk widgets draw their own.
+    ctx.stylesheet.registerStyle("a:focus-visible, video:focus-visible") {
+        base {
+            Modifier.styleModifier {
+                property("outline", "2px solid currentColor")
+                property("outline-offset", "2px")
+            }
+        }
     }
 
     // Silk dividers only extend 90% by default; we want full width dividers in our site

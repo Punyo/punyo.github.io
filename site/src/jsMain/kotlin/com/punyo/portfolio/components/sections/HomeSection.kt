@@ -1,28 +1,23 @@
 package com.punyo.portfolio.components.sections
 
 import androidx.compose.runtime.Composable
-import com.punyo.portfolio.components.ui.cardModifier
+import com.punyo.portfolio.components.ui.LedgerRowStyle
+import com.punyo.portfolio.components.ui.itemHeadingModifier
 import com.punyo.portfolio.components.ui.linkTextModifier
-import com.punyo.portfolio.components.ui.pageTitleModifier
+import com.punyo.portfolio.components.ui.metaTextModifier
+import com.punyo.portfolio.components.ui.ruleAboveModifier
+import com.punyo.portfolio.components.ui.sectionHeadingModifier
 import com.punyo.portfolio.components.widgets.ExternalLink
-import com.punyo.portfolio.toSitePalette
-import com.varabyte.kobweb.compose.css.Overflow
-import com.varabyte.kobweb.compose.css.TextAlign
-import com.varabyte.kobweb.compose.foundation.layout.Column
-import com.varabyte.kobweb.compose.foundation.layout.Row
-import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.navigation.Link
-import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.style.CssStyle
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
 import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.theme.colors.ColorMode
-import com.varabyte.kobweb.silk.theme.colors.palette.color
-import com.varabyte.kobweb.silk.theme.colors.palette.toPalette
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
 
@@ -33,7 +28,7 @@ data class HomeSocialLink(
 
 data class HomeSkillCategory(
     val title: String,
-    val iconsSrc: String,
+    val items: List<String>,
 )
 
 data class HomeCertification(
@@ -41,92 +36,65 @@ data class HomeCertification(
     val date: String,
 )
 
-data class HomeLanguageStatImage(
-    private val srcTemplate: String,
-) {
-    fun src(textColor: String): String = srcTemplate.replace("{textColor}", textColor)
-}
-
 val HeroSectionStyle = CssStyle {
     base {
         Modifier
             .fillMaxWidth()
             .display(DisplayStyle.Flex)
             .flexDirection(FlexDirection.Column)
-            .alignItems(AlignItems.Center)
-            .gap(1.5.cssRem)
+            .alignItems(AlignItems.FlexStart)
+            .gap(1.cssRem)
     }
     Breakpoint.MD {
         Modifier
             .flexDirection(FlexDirection.Row)
             .alignItems(AlignItems.Center)
-            .gap(2.5.cssRem)
+            .gap(2.cssRem)
     }
 }
 
 @Composable
-fun BioSection(
+fun ProfileSection(
     name: String,
+    specialty: String,
     affiliation: String,
     message: String,
     avatarSrc: String,
-    wakaTimeProfileUrl: String,
-    wakaTimeBadgeSrc: String,
     socialLinks: List<HomeSocialLink>,
 ) {
     val colorMode = ColorMode.current
-    Row(
-        HeroSectionStyle.toModifier(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    Div(HeroSectionStyle.toModifier().toAttrs()) {
         Image(
             src = avatarSrc,
+            alt = "",
             modifier = Modifier
-                .size(8.cssRem)
-                .minWidth(8.cssRem)
+                .size(7.cssRem)
+                .minWidth(7.cssRem)
                 .borderRadius(50.percent)
-                .overflow(Overflow.Hidden)
-                .border(3.px, LineStyle.Solid, colorMode.toSitePalette().brand.accent)
         )
 
-        Column(
-            Modifier.gap(0.6.cssRem),
-            horizontalAlignment = Alignment.Start
-        ) {
-            H1(pageTitleModifier().toAttrs()) {
+        Div {
+            H1(Modifier.margin(0.px).fontSize(2.6.cssRem).fontWeight(700).toAttrs()) {
                 Text(name)
             }
-            P(
-                Modifier
-                    .margin(0.px)
-                    .fontSize(1.05.cssRem)
-                    .color(colorMode.toSitePalette().brand.primary)
-                    .toAttrs()
-            ) {
+            P(Modifier.margin(0.px).fontSize(1.3.cssRem).fontWeight(700).toAttrs()) {
+                Text(specialty)
+            }
+            P(metaTextModifier(colorMode).toAttrs()) {
                 Text(affiliation)
             }
-            P(
-                Modifier
-                    .margin(0.px)
-                    .fontSize(0.95.cssRem)
-                    .color(colorMode.toPalette().color.toRgb().copyf(alpha = 0.75f))
-                    .toAttrs()
-            ) {
+            P(Modifier.margin(top = 0.5.cssRem, bottom = 0.px).toAttrs()) {
                 Text(message)
             }
-
-            Row(Modifier.gap(0.5.cssRem).flexWrap(FlexWrap.Wrap), verticalAlignment = Alignment.CenterVertically) {
-                Link(path = wakaTimeProfileUrl) {
-                    Image(
-                        src = wakaTimeBadgeSrc,
-                        modifier = linkTextModifier(colorMode).display(DisplayStyle.Block)
-                    )
-                }
+            Div(
+                Modifier
+                    .display(DisplayStyle.Flex)
+                    .gap(1.25.cssRem)
+                    .margin(top = 0.5.cssRem)
+                    .toAttrs()
+            ) {
                 socialLinks.forEach { link ->
-                    ExternalLink(
-                        href = link.href,
-                        modifier = linkTextModifier(colorMode)
-                    ) {
+                    ExternalLink(href = link.href, modifier = linkTextModifier(colorMode)) {
                         Text(link.label)
                     }
                 }
@@ -136,15 +104,28 @@ fun BioSection(
 }
 
 @Composable
-fun SkillsSection(categories: List<HomeSkillCategory>) {
-    HomeSection(title = "技術") {
-        categories.forEach { category ->
-            SkillCategoryGrid {
-                SkillCategoryCard(title = category.title) {
-                    Image(
-                        src = category.iconsSrc,
-                        modifier = Modifier.fillMaxWidth().display(DisplayStyle.Block),
-                    )
+fun FeaturedWorksSection(projects: List<WorkProject>) {
+    val colorMode = ColorMode.current
+    HomeSection(title = "代表作") {
+        Div(listModifier(gap = 1.75).toAttrs()) {
+            projects.forEach { project ->
+                Article(LedgerRowStyle.toModifier().toAttrs()) {
+                    P(metaTextModifier(colorMode).toAttrs()) { Text(project.period.orEmpty()) }
+                    Div {
+                        H3(itemHeadingModifier().toAttrs()) { Text(project.name) }
+                        WorkMeta(
+                            period = null,
+                            role = project.role ?: project.techStack.joinToString("、"),
+                        )
+                        project.summary?.let { summary ->
+                            P(Modifier.margin(top = 0.35.cssRem, bottom = 0.25.cssRem).toAttrs()) { Text(summary) }
+                        }
+                        Link(
+                            "/works#${project.id}",
+                            "詳細を読む",
+                            linkTextModifier(colorMode).ariaLabel("${project.name}の詳細を読む"),
+                        )
+                    }
                 }
             }
         }
@@ -152,23 +133,57 @@ fun SkillsSection(categories: List<HomeSkillCategory>) {
 }
 
 @Composable
-fun LanguageStatsSection(statImages: List<HomeLanguageStatImage>) {
+fun ExperienceSection(timeline: TimelineState) {
     val colorMode = ColorMode.current
-    HomeSection(title = "使用言語統計") {
-        Div(
-            Modifier
-                .display(DisplayStyle.Flex)
-                .flexWrap(FlexWrap.Wrap)
-                .alignItems(AlignItems.Stretch)
-                .gap(1.cssRem)
-                .fillMaxWidth()
-                .toAttrs()
-        ) {
-            statImages.forEach { statImage ->
-                StatImageCard(
-                    src = statImage.src(statsTextColor(colorMode)),
-                    colorMode = colorMode,
-                )
+    HomeSection(title = "実務経験") {
+        if (timeline is TimelineState.Loaded) {
+            Div(listModifier(gap = 0.9).toAttrs()) {
+                timeline.entries.filter { it.isWork }.forEach { entry ->
+                    Div(LedgerRowStyle.toModifier().toAttrs()) {
+                        P(metaTextModifier(colorMode).toAttrs()) { Text(entry.date) }
+                        Div {
+                            H3(itemHeadingModifier().fontSize(1.cssRem).toAttrs()) { Text(entry.title) }
+                            P(metaTextModifier(colorMode).toAttrs()) { Text(entry.summary) }
+                        }
+                    }
+                }
+            }
+        }
+        P(Modifier.margin(0.px).toAttrs()) {
+            Link("/timeline", "経歴をTimelineで読む", linkTextModifier(colorMode))
+        }
+    }
+}
+
+@Composable
+fun SkillsSection(categories: List<HomeSkillCategory>, note: String) {
+    HomeSection(title = "技術") {
+        Div(listModifier(gap = 0.9).toAttrs()) {
+            categories.forEach { category ->
+                Div(LedgerRowStyle.toModifier().toAttrs()) {
+                    H3(metaTextModifier(ColorMode.current).toAttrs()) { Text(category.title) }
+                    // A list, so each name can wrap as a unit and is announced as a separate item.
+                    Ul(
+                        Modifier
+                            .display(DisplayStyle.Flex)
+                            .flexWrap(FlexWrap.Wrap)
+                            .margin(0.px)
+                            .padding(0.px)
+                            .styleModifier {
+                                property("list-style", "none")
+                                property("column-gap", "1.25em")
+                            }
+                            .toAttrs()
+                    ) {
+                        category.items.forEach { item ->
+                            Li { Text(item) }
+                        }
+                    }
+                }
+            }
+            Div(LedgerRowStyle.toModifier().toAttrs()) {
+                Span {}
+                P(Modifier.margin(0.px).toAttrs()) { Text(note) }
             }
         }
     }
@@ -176,27 +191,12 @@ fun LanguageStatsSection(statImages: List<HomeLanguageStatImage>) {
 
 @Composable
 fun CertificationSection(certifications: List<HomeCertification>) {
-    val colorMode = ColorMode.current
     HomeSection(title = "保有資格") {
-        Div(
-            cardModifier(colorMode)
-                .fillMaxWidth()
-                .toAttrs()
-        ) {
-            Table(Modifier.fillMaxWidth().toAttrs()) {
-                Thead {
-                    Tr {
-                        Th(Modifier.padding(0.4.cssRem).textAlign(TextAlign.Start).toAttrs()) { Text("資格名") }
-                        Th(Modifier.padding(0.4.cssRem).textAlign(TextAlign.Start).toAttrs()) { Text("取得") }
-                    }
-                }
-                Tbody {
-                    certifications.forEach { certification ->
-                        Tr {
-                            Td(Modifier.padding(0.4.cssRem).toAttrs()) { Text(certification.name) }
-                            Td(Modifier.padding(0.4.cssRem).toAttrs()) { Text(certification.date) }
-                        }
-                    }
+        Div(listModifier(gap = 0.5).toAttrs()) {
+            certifications.forEach { certification ->
+                Div(LedgerRowStyle.toModifier().toAttrs()) {
+                    P(metaTextModifier(ColorMode.current).toAttrs()) { Text(certification.date) }
+                    P(Modifier.margin(0.px).toAttrs()) { Text(certification.name) }
                 }
             }
         }
@@ -204,75 +204,28 @@ fun CertificationSection(certifications: List<HomeCertification>) {
 }
 
 @Composable
+fun HobbyNote(text: String) {
+    val colorMode = ColorMode.current
+    Footer(ruleAboveModifier(colorMode).fillMaxWidth().padding(top = 1.cssRem).toAttrs()) {
+        P(metaTextModifier(colorMode).toAttrs()) { Text(text) }
+    }
+}
+
+private fun listModifier(gap: Double): Modifier = Modifier
+    .fillMaxWidth()
+    .display(DisplayStyle.Flex)
+    .flexDirection(FlexDirection.Column)
+    .gap(gap.cssRem)
+
+@Composable
 private fun HomeSection(title: String, content: @Composable () -> Unit) {
-    val colorMode = ColorMode.current
-    Column(Modifier.fillMaxWidth().gap(1.cssRem)) {
-        H2(
-            Modifier
-                .margin(top = 0.px, bottom = 0.cssRem)
-                .fontSize(1.6.cssRem)
-                .fontWeight(600)
-                .color(colorMode.toSitePalette().brand.primary)
-                .toAttrs()
-        ) {
-            Text(title)
-        }
-        content()
-    }
-}
-
-@Composable
-private fun SkillCategoryGrid(content: @Composable () -> Unit) {
-    Div(
-        Modifier
-            .display(DisplayStyle.Flex)
-            .flexWrap(FlexWrap.Wrap)
-            .gap(1.cssRem)
-            .fillMaxWidth()
+    Section(
+        listModifier(gap = 1.25)
+            .then(ruleAboveModifier(ColorMode.current))
+            .padding(top = 1.5.cssRem)
             .toAttrs()
     ) {
+        H2(sectionHeadingModifier().toAttrs()) { Text(title) }
         content()
     }
-}
-
-@Composable
-private fun SkillCategoryCard(title: String, content: @Composable () -> Unit) {
-    val colorMode = ColorMode.current
-    Column(
-        cardModifier(colorMode)
-            .minWidth(10.cssRem)
-            .flexGrow(1)
-    ) {
-        SpanText(
-            title,
-            Modifier
-                .fontSize(0.95.cssRem)
-                .fontWeight(700)
-                .color(colorMode.toSitePalette().brand.primary)
-        )
-        content()
-    }
-}
-
-@Composable
-private fun StatImageCard(src: String, colorMode: ColorMode) {
-    Div(
-        cardModifier(colorMode)
-            .flexGrow(1)
-            .flexBasis(0.percent)
-            .minWidth(18.cssRem)
-            .display(DisplayStyle.Flex)
-            .alignItems(AlignItems.Center)
-            .justifyContent(JustifyContent.Center)
-            .toAttrs()
-    ) {
-        Image(
-            src = src,
-            modifier = Modifier.fillMaxWidth().display(DisplayStyle.Block),
-        )
-    }
-}
-
-private fun statsTextColor(colorMode: ColorMode): String {
-    return if (colorMode == ColorMode.DARK) "e3e1e9" else "1a1b21"
 }
