@@ -8,7 +8,6 @@ import com.punyo.portfolio.components.sections.WorkProject
 import com.punyo.portfolio.components.sections.WorkProjectCard
 import com.punyo.portfolio.components.sections.WorkYearSection
 import com.punyo.portfolio.components.ui.pageTitleModifier
-import com.punyo.portfolio.toSitePalette
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
@@ -18,10 +17,8 @@ import com.varabyte.kobweb.core.data.add
 import com.varabyte.kobweb.core.init.InitRoute
 import com.varabyte.kobweb.core.init.InitRouteContext
 import com.varabyte.kobweb.core.layout.Layout
-import com.varabyte.kobweb.silk.theme.colors.ColorMode
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.dom.H1
-import org.jetbrains.compose.web.dom.H2
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.TagElement
 import org.jetbrains.compose.web.dom.Text
@@ -29,7 +26,7 @@ import org.w3c.dom.HTMLElement
 
 val worksData: List<WorkYearSection> = listOf(
     WorkYearSection(
-        "2024", listOf(
+        listOf(
             WorkProject(
                 name = "TaskMate（第2回 C0deハッカソン with pixiv にて制作）",
                 media = listOf(
@@ -75,7 +72,7 @@ val worksData: List<WorkYearSection> = listOf(
         )
     ),
     WorkYearSection(
-        "2021", listOf(
+        listOf(
             WorkProject(
                 name = "単語帳アプリ",
                 media = listOf(
@@ -100,7 +97,7 @@ val worksData: List<WorkYearSection> = listOf(
         )
     ),
     WorkYearSection(
-        "2019", listOf(
+        listOf(
             WorkProject(
                 name = "時間割＆ToDo - 時間割、ToDoリスト",
                 media = listOf(
@@ -148,21 +145,11 @@ fun WorksPage() {
             .attr("id", "works")
             .attr("aria-label", "Works")
     ) {
-        H1(pageTitleModifier().toAttrs()) {
+        H1(pageTitleModifier().margin(bottom = 1.2.cssRem).toAttrs()) {
             Text("Works")
         }
-        Column(Modifier.fillMaxWidth().gap(0.cssRem)) {
+        Column(Modifier.fillMaxWidth()) {
             worksData.forEach { section ->
-                H2(
-                    Modifier
-                        .margin(top = 1.5.cssRem, bottom = 0.25.cssRem)
-                        .fontSize(1.8.cssRem)
-                        .fontWeight(600)
-                        .color(ColorMode.current.toSitePalette().brand.primary)
-                        .toAttrs()
-                ) {
-                    Text(section.year)
-                }
                 section.projects.forEach { project ->
                     WorkProjectCard(project)
                 }

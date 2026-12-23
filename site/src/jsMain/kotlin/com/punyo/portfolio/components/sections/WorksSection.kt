@@ -40,7 +40,6 @@ class WorkProject(
 )
 
 data class WorkYearSection(
-    val year: String,
     val projects: List<WorkProject>,
 )
 
@@ -53,7 +52,7 @@ private fun worksSectionHeadingModifier(): Modifier {
 
 @Composable
 fun WorkProjectCard(project: WorkProject) {
-    Column(cardModifier(ColorMode.current).fillMaxWidth().margin(bottom = 1.2.cssRem)) {
+    Column(cardModifier(ColorMode.current).fillMaxWidth().margin(bottom = 2.4.cssRem)) {
         H3(cardTitleModifier().margin(top = 0.px, bottom = 0.5.cssRem).toAttrs()) {
             Text(project.name)
         }
